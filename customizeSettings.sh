@@ -52,6 +52,10 @@ sed -i '/WXsoftware.. == .WEEWX. and isset(\$SITE\[.clientrawfile/,+1s/\$SITE\[\
 # contents haven't changed. The file only changes when a daily summary number changes, so its
 # age on the server is often 20-60+ min. It changes at least daily (new day line after midnight).
 sed -i 's/\$SITE\[\x27NOAAdir\x27\]\.\$WEEWXnoaaFile,60\*5+15,/$SITE[\x27NOAAdir\x27].$WEEWXnoaaFile,24*60*60+15*60,/' include-wxstatus.php
+# The "weather data" row checks the record time inside WEEWXtags.php, not the file time. WeeWX
+# uploads ~20 s after each 5-min record, so just before the next upload it is ~5:22 old.
+# Allow one missed cycle; real outages are still caught by the clientraw.txt check.
+sed -i 's/langtransstr("weather data"),strtotime(\$chkdate),60\*5+15,/langtransstr("weather data"),strtotime($chkdate),60*10+15,/' include-wxstatus.php
 
 echo "Customize check-fetch-times.php: strip :port from HTTP_HOST before gethostbyaddr()"
 grep -q "preg_replace('/:\\\\d+\$/'" check-fetch-times.php || \
