@@ -48,6 +48,10 @@ grep -q 'WDdateMDY' Settings-weather.php || \
 
 echo "Customize include-wxstatus.php: WeeWX clientraw.txt updates every 5 min archive, not realtime"
 sed -i '/WXsoftware.. == .WEEWX. and isset(\$SITE\[.clientrawfile/,+1s/\$SITE\[\x27clientrawfile\x27\],60+30,/$SITE[\x27clientrawfile\x27],60*5+15,/' include-wxstatus.php
+# WeeWX rebuilds NOAA-YYYY-MM.txt every archive cycle, but its FTP uploader skips files whose
+# contents haven't changed. The file only changes when a daily summary number changes, so its
+# age on the server is often 20-60+ min. It changes at least daily (new day line after midnight).
+sed -i 's/\$SITE\[\x27NOAAdir\x27\]\.\$WEEWXnoaaFile,60\*5+15,/$SITE[\x27NOAAdir\x27].$WEEWXnoaaFile,24*60*60+15*60,/' include-wxstatus.php
 
 echo "Customize check-fetch-times.php: strip :port from HTTP_HOST before gethostbyaddr()"
 grep -q "preg_replace('/:\\\\d+\$/'" check-fetch-times.php || \
