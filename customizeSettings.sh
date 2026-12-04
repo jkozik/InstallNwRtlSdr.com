@@ -102,7 +102,7 @@ sed -i '/External Links/, /^<.ul>/ c\
    <li><a href="http://www.wunderground.com/" title="Weather Underground">Weather Underground</a></li>\
    <li><a href="https://www.wunderground.com/personal-weather-station/dashboard?ID=KILNAPER7" title="-KILNAPER7">-KILNAPER7</a></li>\
    <li><a href="http://www.wxforum.net/" title="WXForum">WXforum.net</a></li>\
-   <li><a href="http://www.wxqa.com/sss/search1.cgi?keyword=CW7164" title="CW7164">APRS-CW7164</a></li>\
+   <li><a href="https://aprs.fi/weather/a/CW7164" title="CW7164">APRS-CW7164</a></li>\
    <li><a href="https://www.awekas.at/en/instrument.php?id=3086" title="-AWEKAS">AWEKAS-3086</a></li>\
    <li><a href="https://www.pwsweather.com/obs/NAPERVILLE.html" title="PWS-NAPERVILLE">PWS-NAPER</a></li>\
    <li><a href="http://weewx.kozik.net" title="WeeWx">WeeWx</a></li>\
